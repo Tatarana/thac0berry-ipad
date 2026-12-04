@@ -130,6 +130,8 @@ WEB_FIRST_DEFS = {
             "defenseModes": {"type": "array", "items": {"type": "string"}},
             "uses": {"type": "array", "items": {"$ref": "#/$defs/PsionicUse"},
                      "description": "Registro de usos (PSPs gastos), para o XP sugerido do relatório da sessão."},
+            "edition": {"anyOf": [{"type": "string", "enum": ["original", "revised"]}, {"type": "null"}],
+                        "description": "Versão dos poderes: original (CPsiH / Deck of Psionic Powers) ou revised (Skills & Powers); ausente = original."},
         },
     },
     "PsionicPowerEntry": {
@@ -202,6 +204,12 @@ WEB_FIRST_PROPERTIES = {
         "vistaniTribe": {
             "anyOf": [{"type": "string"}, {"type": "null"}],
             "description": "Tribo de Vistani (Domains of Dread, Table 68; só faz sentido com a raça \"Half-Vistani\") — feito primeiro na web.",
+        },
+        # Ajuste racial à escolha (2026-11-28; entrou direto no schema do
+        # thac0berry-data — trazido em 2026-12-04 para o gerador bater).
+        "raceAbilityChoice": {
+            "anyOf": [{"type": "string"}, {"type": "null"}],
+            "description": "Atributo escolhido no ajuste à escolha da raça (\"+1 DEX or CON\" do Stout Halfling: \"DEX\", \"CON\"...); ausente = a primeira opção — feito primeiro na web.",
         },
     },
     # Proficiência bônus (2026-10-24): de onde ela veio, para sair junto com o
