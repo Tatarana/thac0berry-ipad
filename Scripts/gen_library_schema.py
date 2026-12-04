@@ -212,6 +212,13 @@ WEB_FIRST_PROPERTIES = {
             "description": "Atributo escolhido no ajuste à escolha da raça (\"+1 DEX or CON\" do Stout Halfling: \"DEX\", \"CON\"...); ausente = a primeira opção — feito primeiro na web.",
         },
     },
+    # Wild Talent usável na web (2026-12-04): PSPs atuais e versão dos poderes.
+    "WildTalent": {
+        "pspCurrent": {"anyOf": [{"type": "integer"}, {"type": "null"}],
+                       "description": "PSPs atuais do wild talent; ausente/null = cheio — feito primeiro na web."},
+        "edition": {"anyOf": [{"type": "string", "enum": ["original", "revised"]}, {"type": "null"}],
+                    "description": "Versão dos poderes: original (CPsiH / Deck) ou revised (Skills & Powers); ausente = original — feito primeiro na web."},
+    },
     # Proficiência bônus (2026-10-24): de onde ela veio, para sair junto com o
     # kit/raça/tribo e não contar slots. Ausente = comprada pelo jogador.
     "ProficiencyEntry": {
