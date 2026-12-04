@@ -145,6 +145,8 @@ WEB_FIRST_DEFS = {
             "discipline": {"anyOf": [{"type": "string"}, {"type": "null"}]},
             "tier": {"anyOf": [{"type": "string"}, {"type": "null"}],
                      "description": "Science ou Devotion."},
+            "enhanced": {"anyOf": [{"type": "boolean"}, {"type": "null"}],
+                         "description": "Kit Untutored One: o wild talent repetiu este poder, que fica aprimorado — feito primeiro na web."},
         },
     },
     "PsionicUse": {
