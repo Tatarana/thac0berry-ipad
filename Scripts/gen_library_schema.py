@@ -172,6 +172,11 @@ WEB_FIRST_DEFS["ClassLevel"] = {
 
 WEB_FIRST_PROPERTIES = {
     "PlayerCharacter": {
+        # Companheiros animais (2026-12-04, web primeiro): druida, ranger ou quem tiver.
+        "companions": {
+            "anyOf": [{"type": "array", "items": {"$ref": "#/$defs/Companion"}}, {"type": "null"}],
+            "description": "Companheiros animais do personagem (Animal Friendship, Find Companion, seguidor do ranger...); ausente = nenhum — feito primeiro na web.",
+        },
         # Multiclasse (2026-10-07, thac0berry-web/docs/multiclasse.md): a classe
         # principal continua em characterClass/level; aqui ficam as outras.
         "multiClasses": {
@@ -284,6 +289,44 @@ WEB_FIRST_DEFS["ProficiencyGrant"] = {
     "properties": {
         "kind": {"type": "string", "enum": ["kit", "race", "tribe"]},
         "name": {"type": "string", "description": "Nome do kit, da raça ou da tribo que deu a proficiência."},
+    },
+}
+
+# Companheiro animal: os números vêm copiados do compêndio de monstros (ou à mão),
+# para ajustar cada animal sem mudar o monstro.
+def _optional(kind, description=None):
+    schema = {"anyOf": [{"type": kind}, {"type": "null"}]}
+    if description:
+        schema["description"] = description
+    return schema
+
+
+WEB_FIRST_DEFS["Companion"] = {
+    "type": "object",
+    "required": ["id", "name", "hitPointsMax", "hitPointsCurrent"],
+    "properties": {
+        "id": {"type": "string"},
+        "name": {"type": "string"},
+        "species": _optional("string"),
+        "monsterID": _optional("string", "Id no compêndio de monstros; ausente/null = escrito à mão."),
+        "variant": _optional("string", "Nome da variante do monstro, quando há mais de uma."),
+        "origin": {"anyOf": [{"type": "string", "enum": ["friendship", "find", "follower", "other"]}, {"type": "null"}],
+                   "description": "Animal Friendship, Find Companion, seguidor do ranger ou outro."},
+        "hitPointsMax": {"type": "integer"},
+        "hitPointsCurrent": {"type": "integer"},
+        "armorClass": _optional("integer"),
+        "hitDice": _optional("string", "Como no livro (\"4+4\")."),
+        "hitDiceValue": _optional("number", "Dados de vida que contam no limite do Animal Friendship."),
+        "thac0": _optional("integer"),
+        "movement": _optional("string"),
+        "attacks": _optional("string"),
+        "damage": _optional("string"),
+        "specialAttacks": _optional("string"),
+        "specialDefenses": _optional("string"),
+        "size": _optional("string"),
+        "intelligence": _optional("string"),
+        "tricks": {"anyOf": [{"type": "array", "items": {"type": "string"}}, {"type": "null"}], "description": "Truques e tarefas ensinados."},
+        "notes": _optional("string"),
     },
 }
 
