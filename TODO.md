@@ -6597,3 +6597,10 @@ por correção, para poder isolar.
 Ficou de fora: a caixa ARMOR contar o bônus mágico duas vezes em fichas que
 passam pela web (vai com a entrega de AC). Falta testar no iPad (junto com a
 v1.102).
+
+## AJUSTE v1.104 (2026-12-05) — armaduras dos kits (só dados)
+
+`kits.json` sincronizado com o thac0berry-data: campo novo `mechanics.armor.picks`
+(armaduras permitidas na criação, exigidas, recomendadas e desaconselhadas). O app
+ainda não lê o campo; só precisa continuar abrindo os kits. Falta testar no iPad
+(junto com a v1.102 e a v1.103). Na web, o armeiro ganhou o filtro do kit.
