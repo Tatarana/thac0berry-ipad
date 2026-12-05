@@ -282,6 +282,36 @@ enum RaceOption: String, CaseIterable, Identifiable, Hashable {
 
     // MARK: - Aplicar
 
+    private func addAbilityAdjustments(to character: inout PlayerCharacter, sign: Int) {
+        for adjustment in abilityAdjustments {
+            let delta = sign * adjustment.delta
+            switch adjustment.ability {
+            case "Strength": character.abilities.strength += delta
+            case "Dexterity": character.abilities.dexterity += delta
+            case "Constitution": character.abilities.constitution += delta
+            case "Intelligence": character.abilities.intelligence += delta
+            case "Wisdom": character.abilities.wisdom += delta
+            case "Charisma": character.abilities.charisma += delta
+            default: break
+            }
+            character.markRecentAutoChange(adjustment.ability.lowercased())
+        }
+    }
+
+    /// Desfaz o que esta raça pôs na ficha, antes de trocar: os ajustes de
+    /// atributo e, se ainda forem os dela, as habilidades raciais e o
+    /// movimento base.
+    private func remove(from character: inout PlayerCharacter) {
+        addAbilityAdjustments(to: &character, sign: -1)
+        if let text = specialAbilitiesText, character.racialAbilities == text {
+            character.racialAbilities = nil
+        }
+        if var movement = character.page2Movement, movement.base == baseMovementRate {
+            movement.base = ""
+            character.page2Movement = movement
+        }
+    }
+
     /// Aplica tudo que a raça determina SOZINHA — sem exigir decisão do
     /// jogador nem travar nada (regra do usuário, TODO.md item 35:
     /// "quando não for limitar o jogador... pode aplicar direto na
@@ -291,20 +321,13 @@ enum RaceOption: String, CaseIterable, Identifiable, Hashable {
     /// atributo e limite de classe/nível continuam só aviso, mostrados
     /// pelo `RacePickerSheet` antes de confirmar.
     func apply(to character: inout PlayerCharacter) {
-        character.race = rawValue
+        let previous = RaceOption.match(character.race)
+        // Escolher de novo a mesma raça não soma os ajustes outra vez.
+        guard previous != self else { return }
+        previous?.remove(from: &character)
 
-        for adjustment in abilityAdjustments {
-            switch adjustment.ability {
-            case "Strength": character.abilities.strength += adjustment.delta
-            case "Dexterity": character.abilities.dexterity += adjustment.delta
-            case "Constitution": character.abilities.constitution += adjustment.delta
-            case "Intelligence": character.abilities.intelligence += adjustment.delta
-            case "Wisdom": character.abilities.wisdom += adjustment.delta
-            case "Charisma": character.abilities.charisma += adjustment.delta
-            default: break
-            }
-            character.markRecentAutoChange(adjustment.ability.lowercased())
-        }
+        character.race = rawValue
+        addAbilityAdjustments(to: &character, sign: 1)
 
         character.saves.spellResistance = spellResistanceText
         character.markRecentAutoChange("spellResistance")
