@@ -39,7 +39,11 @@ enum ConsequenceEngine {
         }),
         TrackedRule(key: "savingThrows", kind: .autoApplicable, apply: { value, character in
             guard let newSaves = value.savingThrowsValue else { return }
-            character.saves = newSaves
+            // Só os cinco valores da tabela: `modifiers` e `spellResistance`
+            // são do jogador (e da raça) e a tabela não os conhece.
+            for entry in SavingThrows.labels {
+                character.saves[keyPath: entry.keyPath] = newSaves[keyPath: entry.keyPath]
+            }
         }),
         TrackedRule(key: "priestSpellSlots", kind: .alreadyAutomatic, apply: nil),
         TrackedRule(key: "wizardSpellSlots", kind: .alreadyAutomatic, apply: nil),
