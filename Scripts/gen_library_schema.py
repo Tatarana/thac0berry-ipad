@@ -334,8 +334,9 @@ ROOTS = ["Campaign", "PlayerCharacter"]
 
 # Campos não opcionais que o decode aceita ausentes (`DefaultEmptyArray` ou
 # `decodeIfPresent ?? padrão` numa extensão, que o parser não vê): ficam fora
-# de `required`.
-DEFAULTED = {("PlayerCharacter", "wizardSpellbook"), ("SpellSlot", "orderKey")}
+# de `required` e levam o padrão em `default` (a web preenche ao importar e
+# mantém o tipo obrigatório).
+DEFAULTED = {("PlayerCharacter", "wizardSpellbook"): [], ("SpellSlot", "orderKey"): 0}
 
 
 def strip_code(line):
@@ -500,9 +501,11 @@ class Builder:
             schema = self.type_schema(typ, name)
             if doc:
                 schema = {**schema, "description": doc}
-            props[prop] = schema
-            if not typ.endswith("?") and (name, prop) not in DEFAULTED:
+            if (name, prop) in DEFAULTED:
+                schema = {**schema, "default": DEFAULTED[(name, prop)]}
+            elif not typ.endswith("?"):
                 required.append(prop)
+            props[prop] = schema
         self.defs[name] = {"type": "object", "required": required, "properties": props}
 
 
