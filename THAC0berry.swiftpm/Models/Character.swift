@@ -168,6 +168,21 @@ struct SpellSlot: Codable, Identifiable, Hashable {
     }
 }
 
+extension SpellSlot {
+    /// Só `orderKey` é tolerante: folha salva antes dele não tem a chave. Fica
+    /// numa extensão para o memberwise init continuar existindo.
+    init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        id = try c.decode(UUID.self, forKey: .id)
+        level = try c.decode(Int.self, forKey: .level)
+        caster = try c.decode(CasterType.self, forKey: .caster)
+        preparedSpellID = try c.decodeIfPresent(String.self, forKey: .preparedSpellID)
+        preparedSpellName = try c.decodeIfPresent(String.self, forKey: .preparedSpellName)
+        isSpent = try c.decode(Bool.self, forKey: .isSpent)
+        orderKey = try c.decodeIfPresent(Int.self, forKey: .orderKey) ?? 0
+    }
+}
+
 /// Quantos slots de um círculo o personagem tem por descanso — a tabela de
 /// memorização do livro, preenchida uma vez na ficha. É o molde a partir
 /// do qual toda folha de magia nova é montada; diferente do `SpellSlot`,
@@ -2177,6 +2192,7 @@ struct PlayerCharacter: Codable, Identifiable, Hashable {
     /// `wizardSpellbook` fica no `PlayerCharacter` (não na Folha de
     /// Magias) pelo mesmo motivo de `sphereAccess`: é um traço PERMANENTE
     /// do personagem, não algo que só existe enquanto o dia de jogo dura.
+    @DefaultEmptyArray
     var wizardSpellbook: [WizardSpellbookEntry] = []
 
     /// Especialização de escola (2026-09-30, Table 22) — `nil` é

@@ -332,6 +332,11 @@ WEB_FIRST_DEFS["Companion"] = {
 
 ROOTS = ["Campaign", "PlayerCharacter"]
 
+# Campos não opcionais que o decode aceita ausentes (`DefaultEmptyArray` ou
+# `decodeIfPresent ?? padrão` numa extensão, que o parser não vê): ficam fora
+# de `required`.
+DEFAULTED = {("PlayerCharacter", "wizardSpellbook"), ("SpellSlot", "orderKey")}
+
 
 def strip_code(line):
     """Tira literais de texto e comentário de linha, para contar chaves."""
@@ -496,7 +501,7 @@ class Builder:
             if doc:
                 schema = {**schema, "description": doc}
             props[prop] = schema
-            if not typ.endswith("?"):
+            if not typ.endswith("?") and (name, prop) not in DEFAULTED:
                 required.append(prop)
         self.defs[name] = {"type": "object", "required": required, "properties": props}
 
