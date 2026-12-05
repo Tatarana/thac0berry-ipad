@@ -15,6 +15,8 @@ import Foundation
 final class RulesDatabase: ObservableObject {
     @Published private(set) var entries: [RuleEntry] = []
     @Published private(set) var loadError: String? = nil
+    /// Livros que têm regras, na ordem do catálogo (`books.json`).
+    private(set) var bookOrder: [String] = []
 
     init() {
         load()
@@ -30,10 +32,31 @@ final class RulesDatabase: ObservableObject {
         }
         do {
             let data = try Data(contentsOf: fileURL)
-            entries = try JSONDecoder().decode([RuleEntry].self, from: data)
+            let decoded = try JSONDecoder().decode([RuleEntry].self, from: data)
+            bookOrder = Self.orderedBooks(of: decoded)
+            entries = decoded
         } catch {
             loadError = "Couldn't read rules.json: \(error.localizedDescription)"
         }
+    }
+
+    private struct BookRecord: Decodable {
+        let id: String
+        let order: Int
+    }
+
+    /// Um livro com regras mas fora do catálogo (ou catálogo ilegível) não
+    /// some da lista: vai para o fim, na ordem em que aparece nas regras.
+    private static func orderedBooks(of entries: [RuleEntry]) -> [String] {
+        var present: [String] = []
+        var seen: Set<String> = []
+        for entry in entries where seen.insert(entry.book).inserted {
+            present.append(entry.book)
+        }
+        let catalog = BundleJSON.load([BookRecord].self, file: "books.json").items
+        let known = catalog.sorted { $0.order < $1.order }.map { $0.id }.filter { seen.contains($0) }
+        let listed = Set(known)
+        return known + present.filter { !listed.contains($0) }
     }
 
     func entry(id: String) -> RuleEntry? {

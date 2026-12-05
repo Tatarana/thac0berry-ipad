@@ -94,21 +94,12 @@ struct RulesCompendiumView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 8) {
                 BookFilterChip(label: "All", isSelected: bookFilter == nil, action: { bookFilter = nil })
-                ForEach(Self.bookOrder, id: \.self) { book in
+                ForEach(rulesDatabase.bookOrder, id: \.self) { book in
                     BookFilterChip(label: book, isSelected: bookFilter == book, action: { bookFilter = book })
                 }
             }
         }
     }
-
-    /// Ordem de exibição dos selinhos de livro — PHB/DMG primeiro (regra
-    /// central), depois os "Complete X's Handbook" na ordem em que foram
-    /// incorporados (Priest, o grupo Warrior inteiro de uma vez, depois o
-    /// grupo Rogue inteiro de uma vez — Bard, Ninja, Thief, 2026-09-30),
-    /// por último os quatro livros de Psiônicos na ordem de "quanto é
-    /// regra geral vs. específica de Dark Sun" (CPsiH é o livro-base,
-    /// jogável em qualquer campanha; DSC/DK/WatW são todos Dark Sun).
-    private static let bookOrder = ["PHB", "DMG", "CPrH", "CFH", "CPaH", "CRH", "CBarbH", "CBH", "CNH", "CTH", "CPsiH", "DSC", "DK", "WatW"]
 
     private var searchResults: [RuleMatch] {
         rulesDatabase.matches(for: query, limit: 40, book: bookFilter)
@@ -123,7 +114,7 @@ struct RulesCompendiumView: View {
     }
 
     private var chapterGroups: [ChapterGroup] {
-        let books = bookFilter.map { [$0] } ?? Self.bookOrder
+        let books = bookFilter.map { [$0] } ?? rulesDatabase.bookOrder
         var groups: [ChapterGroup] = []
         for book in books {
             for chapter in rulesDatabase.chapters(book: book) {
