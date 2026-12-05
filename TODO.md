@@ -6462,7 +6462,7 @@ que mexe nos dados e toda segunda). App sem mudança (Resources idênticos).
 Pendente: os conversores antigos em `Scripts/convert_*.py` ainda escrevem em
 `Resources/`; quando forem usados de novo, devem ir para o thac0berry-data.
 
-## PENDENTE iPad (2026-10-05) — campos novos que quebram backup antigo
+## FEITO na v1.103 — PENDENTE iPad (2026-10-05) — campos novos que quebram backup antigo
 
 Achado ao validar um backup real de 2026-09-20 contra o `library.schema.json`
 (gerado dos modelos na W2.0 da web): o personagem seria **descartado em
@@ -6485,7 +6485,7 @@ web; a correção no iPad entra quando houver rodada de teste. Depois de corrigi
 rodar `python Scripts/gen_library_schema.py` e levar o schema ao thac0berry-data
 (os dois campos saem de `required`).
 
-## PENDENTE iPad (2026-10-05) — ajuste racial de ladrão aleatório para Half-Elf
+## FEITO na v1.103 — PENDENTE iPad (2026-10-05) — ajuste racial de ladrão aleatório para Half-Elf
 
 Achado ao montar o gerador de valores de referência das regras (W2.4a da web):
 `ThievingSkillsTable.racialAdjustment(skill:race:)` percorre o dicionário
@@ -6498,7 +6498,7 @@ mais longa para a mais curta (ou em ordem fixa, Half-Elf antes de Elf). O
 gerador deixa Half-Elf fora do cálculo até a correção; a web implementa o
 comportamento pretendido (Half-Elf).
 
-## PENDENTE iPad (2026-10-06) — aplicar consequências apaga modificadores de save
+## FEITO na v1.103 — PENDENTE iPad (2026-10-06) — aplicar consequências apaga modificadores de save
 
 Achado ao portar o motor de consequências para a web (W2.5b):
 `SavingThrowsByLevelProvider` devolve um `SavingThrows(...)` novo, só com os
@@ -6509,7 +6509,7 @@ consequências de subir de nível. Correção sugerida: no `apply` da regra
 "savingThrows", copiar só os cinco valores, preservando `modifiers` e
 `spellResistance`. A web já faz assim.
 
-## PENDENTE iPad (2026-10-06) — trocar de raça acumula os ajustes de atributo
+## FEITO na v1.103 — PENDENTE iPad (2026-10-06) — trocar de raça acumula os ajustes de atributo
 
 Achado ao portar o seletor de raça para a web (W2.5d2): `RaceOption.apply(to:)`
 soma os ajustes da raça escolhida aos atributos, mas não desfaz os da raça
@@ -6574,3 +6574,26 @@ as entregas de dados feitas pela web: kits, regras, divindades, funções dos it
 mágicos etc.). Só dados; nenhum código mudou. Entraram `books.json` e
 `races.json`, que o app ainda não lê. Falta testar no iPad (olhar principalmente
 os compêndios de kits, regras e psiônicos).
+
+## AJUSTE v1.103 (2026-12-05) — erros pendentes
+
+Pedido do usuário: corrigir os erros do iPad e testar tudo no final. Um commit
+por correção, para poder isolar.
+
+1. Aplicar consequências mantém os modificadores de save e a resistência a magia.
+2. Ladrão/bardo Half-Elf usa sempre a linha de Half-Elf (o gerador de valores de
+   referência passou a incluir a raça).
+3. Sacerdote no 19º nível: 8 magias de 3º círculo (antes 9).
+4. Rules Reference: os resumos da lista interpretam o markdown.
+5. Rules Reference: a lista de livros sai do `books.json`; antes era fixa e
+   escondia os livros incluídos depois dela.
+6. Backup sem `orderKey` ou `wizardSpellbook` não descarta mais o personagem
+   (`DefaultEmptyArray` e `init(from:)` do `SpellSlot`; os dois saíram de
+   `required` no schema).
+7. Trocar de raça desfaz os ajustes (e habilidades e movimento preenchidos) da
+   anterior; escolher a mesma de novo não faz nada. A raça anterior é a que está
+   no campo Race. Mesma regra na web.
+
+Ficou de fora: a caixa ARMOR contar o bônus mágico duas vezes em fichas que
+passam pela web (vai com a entrega de AC). Falta testar no iPad (junto com a
+v1.102).

@@ -19,8 +19,8 @@ let package = Package(
             targets: ["AppModule"],
             bundleIdentifier: "com.tatarana.thac0berry",
             teamIdentifier: "",
-            displayVersion: "1.102",
-            bundleVersion: "219",
+            displayVersion: "1.103",
+            bundleVersion: "220",
             // Sem `appIcon` de propósito (v1.99): o asset catalog do ícone é
             // SUSPEITO de derrubar o Swift Playgrounds 4.7 no iPad ("Build
             // Failed" sem mensagem) — não comprovado, o crash também é
