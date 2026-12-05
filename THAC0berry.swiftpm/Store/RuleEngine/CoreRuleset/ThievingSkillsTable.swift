@@ -95,10 +95,11 @@ enum ThievingSkillsTable {
     static func racialAdjustment(skill: String, race: String) -> Int {
         let normalizedRace = Fuzzy.normalize(race)
         guard !normalizedRace.isEmpty else { return 0 }
-        for (key, table) in racialAdjustments {
-            if normalizedRace.contains(Fuzzy.normalize(key)) {
-                return table[skill] ?? 0
-            }
+        // Chaves da mais longa para a mais curta: "half elf" contém "elf", e a
+        // ordem de um dicionário muda a cada execução.
+        let keys = racialAdjustments.keys.sorted { $0.count != $1.count ? $0.count > $1.count : $0 < $1 }
+        for key in keys where normalizedRace.contains(Fuzzy.normalize(key)) {
+            return racialAdjustments[key]?[skill] ?? 0
         }
         return 0
     }

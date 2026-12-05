@@ -232,11 +232,8 @@ for score in scores {
     }
     dexterity["\(score)"] = bySkill
 }
-// "Half-Elf" fica de fora: racialAdjustment percorre um dicionário (ordem
-// aleatória a cada execução) e "half elf" também contém "elf", então o
-// resultado muda de uma execução para outra. Bug registrado no TODO.md.
 var racial: [String: Any] = [:]
-for race in ["Human", "Dwarf", "Hill Dwarf", "Elf", "Grey Elf", "Gnome", "Halfling", "Stout Halfling", ""] {
+for race in ["Human", "Dwarf", "Hill Dwarf", "Elf", "Grey Elf", "Half-Elf", "Gnome", "Halfling", "Stout Halfling", ""] {
     var bySkill: [String: Any] = [:]
     for skill in ThievingSkillsTable.allSkills {
         bySkill[skill] = ThievingSkillsTable.racialAdjustment(skill: skill, race: race)
