@@ -213,7 +213,9 @@ private struct RuleCompendiumRow: View {
                         .foregroundStyle(Paper.inkSoft)
                         .lineLimit(1)
                 }
-                Text(entry.summary)
+                // LocalizedStringKey interpreta o markdown (**negrito**, *itálico*),
+                // como o detalhe da regra; uma String pura sairia crua.
+                Text(LocalizedStringKey(entry.summary))
                     .font(Paper.printed(12))
                     .foregroundStyle(Paper.inkSoft)
                     .lineLimit(2)
