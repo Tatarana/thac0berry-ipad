@@ -6565,3 +6565,12 @@ salvo, perderia a classe. Implementar no iPad: caso no enum, grupo próprio
 (XP Tabela 2, d6, THAC0 Tabela 7, saves Tabela 8, proficiências Tabela 10,
 limites raciais Tabela 1, atributos principais CON/WIS), kits de Psionicist e
 o bloco psiônico (PSPs, disciplinas, poderes, modos de defesa).
+
+## AJUSTE v1.102 (2026-12-05) — dados em dia com o thac0berry-data
+
+`python Scripts/sync_data.py`: os dados de referência estavam atrasados (28
+poderes psiônicos com a disciplina antiga, como Fate Link em Clairsentience, e
+as entregas de dados feitas pela web: kits, regras, divindades, funções dos itens
+mágicos etc.). Só dados; nenhum código mudou. Entraram `books.json` e
+`races.json`, que o app ainda não lê. Falta testar no iPad (olhar principalmente
+os compêndios de kits, regras e psiônicos).
