@@ -6591,7 +6591,7 @@ por correção, para poder isolar.
    (`DefaultEmptyArray` e `init(from:)` do `SpellSlot`; os dois saíram de
    `required` no schema).
 7. Trocar de raça desfaz os ajustes (e habilidades e movimento preenchidos) da
-   anterior; escolher a mesma de novo não faz nada. A raça anterior é a que está
+   anterior; escolher a mesma de novo não soma outra vez. A raça anterior é a que está
    no campo Race. Mesma regra na web.
 
 Ficou de fora: a caixa ARMOR contar o bônus mágico duas vezes em fichas que

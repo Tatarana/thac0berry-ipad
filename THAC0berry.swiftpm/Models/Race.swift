@@ -321,10 +321,9 @@ enum RaceOption: String, CaseIterable, Identifiable, Hashable {
     /// atributo e limite de classe/nível continuam só aviso, mostrados
     /// pelo `RacePickerSheet` antes de confirmar.
     func apply(to character: inout PlayerCharacter) {
-        let previous = RaceOption.match(character.race)
-        // Escolher de novo a mesma raça não soma os ajustes outra vez.
-        guard previous != self else { return }
-        previous?.remove(from: &character)
+        // Desfaz a raça anterior (a do campo Race) antes de aplicar esta;
+        // escolher a mesma de novo não soma os ajustes outra vez.
+        RaceOption.match(character.race)?.remove(from: &character)
 
         character.race = rawValue
         addAbilityAdjustments(to: &character, sign: 1)
