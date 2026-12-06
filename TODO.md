@@ -6604,3 +6604,9 @@ v1.102).
 (armaduras permitidas na criação, exigidas, recomendadas e desaconselhadas). O app
 ainda não lê o campo; só precisa continuar abrindo os kits. Falta testar no iPad
 (junto com a v1.102 e a v1.103). Na web, o armeiro ganhou o filtro do kit.
+
+## AJUSTE v1.105 (2026-12-05) — tabela de magias do Ranger (só dados)
+
+`rules.json` sincronizado com o thac0berry-data: a tabela de progressão de magias do
+Ranger estava rotulada "Table 17" (a do Paladino); é a Table 18. Falta testar no iPad
+(junto com a v1.102 a v1.104).
